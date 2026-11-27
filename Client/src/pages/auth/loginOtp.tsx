@@ -2,6 +2,7 @@ import { useRef, useState, useEffect } from "react";
 import AuthLayout from "../../layouts/AuthLayout";
 import { loginOtp, resendloginOtp } from "../../services/authApi";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/useAuth";
 
 export default function LoginOtp() {
   const navigate = useNavigate();
@@ -14,6 +15,7 @@ export default function LoginOtp() {
 
   const challengeId = sessionStorage.getItem("loginChallengeId");
   const maskedEmail = sessionStorage.getItem("loginMaskedEmail");
+  const { refreshAuth } = useAuth();
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -137,6 +139,7 @@ export default function LoginOtp() {
       // OTP is no longer needed after successful verification
       sessionStorage.removeItem("loginChallengeId");
       sessionStorage.removeItem("loginMaskedEmail");
+      await refreshAuth();
       navigate("/dashboard");
     } catch (error) {
       const message =
