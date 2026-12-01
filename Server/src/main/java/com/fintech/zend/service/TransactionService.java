@@ -1,22 +1,22 @@
 package com.fintech.zend.service;
 
-import org.springframework.stereotype.Service;
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 
-import com.fintech.zend.repository.TransactionRepository;
-import com.fintech.zend.security.SecurityUtils;
-import com.fintech.zend.security.SessionPrincipal;
-import com.fintech.zend.model.Transactions.Transaction;
-import com.fintech.zend.model.Transactions.TransactionType;
-import com.fintech.zend.repository.BankAccountRepository;
-import com.fintech.zend.repository.UserRepository;
 import com.fintech.zend.dto.transaction.TransactionResponse;
 import com.fintech.zend.model.BankAccount;
+import com.fintech.zend.model.Transactions.Transaction;
+import com.fintech.zend.model.Transactions.TransactionType;
 import com.fintech.zend.model.User;
-
-import java.util.List;
+import com.fintech.zend.repository.BankAccountRepository;
+import com.fintech.zend.repository.TransactionRepository;
+import com.fintech.zend.repository.UserRepository;
+import com.fintech.zend.security.SecurityUtils;
+import com.fintech.zend.security.SessionPrincipal;
 
 @Service
 public class TransactionService {

@@ -31,7 +31,6 @@ import com.fintech.zend.model.welcome.WelcomeCredit;
 import com.fintech.zend.repository.WelcomeCreditRepository;
 
 import jakarta.servlet.http.HttpServletRequest;
-// import jakarta.servlet.http.HttpSession;
 
 @Service
 public class AuthService {
@@ -57,7 +56,7 @@ public class AuthService {
         this.redisTemplate = redisTemplate;
         this.emailService = emailService;
         this.customUserDetailsService = customUserDetailsService;
-         this.welcomeCreditRepository = welcomeCreditRepository;
+        this.welcomeCreditRepository = welcomeCreditRepository;
     }
 
     /**
@@ -86,11 +85,10 @@ public class AuthService {
         accountRepository.save(account);
 
         WelcomeCredit welcomeCredit = new WelcomeCredit(
-            account,
-            new BigDecimal("100000.00"),
-            "WELCOME-" + accountNumber,
-            LocalDateTime.now().plusSeconds(10)
-        );
+                account,
+                new BigDecimal("100000.00"),
+                "WELCOME-" + accountNumber,
+                LocalDateTime.now().plusSeconds(10));
         welcomeCreditRepository.save(welcomeCredit);
 
         User user = new User(
@@ -106,6 +104,9 @@ public class AuthService {
 
         String otp = generateOtp();
         String hashedOtp = passwordEncoder.encode(otp);
+        if (hashedOtp == null) {
+            throw new IllegalStateException("Failed to hash OTP");
+        }
 
         String redisKey = "otp:signup:" + request.getEmail();
 

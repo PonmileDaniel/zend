@@ -41,10 +41,10 @@ export default function Transfer({
     }
     onContinue();
 
-    console.log("Continue transfer:", {
-      accountNumber,
-      recipient,
-    });
+    // console.log("Continue transfer:", {
+    //   accountNumber,
+    //   recipient,
+    // });
   };
 
   useEffect(() => {

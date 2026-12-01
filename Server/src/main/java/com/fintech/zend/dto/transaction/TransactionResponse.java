@@ -5,14 +5,14 @@ import java.time.Instant;
 
 public class TransactionResponse {
 
-    private String description;
-    private BigDecimal amount;
-    private String transactionType;
-    private String direction;
-    private String status;
-    private Instant timestamp;
-    private String reference;
-    private String name;
+    private final String description;
+    private final BigDecimal amount;
+    private final String transactionType;
+    private final String direction;
+    private final String status;
+    private final Instant timestamp;
+    private final String reference;
+    private final String name;
 
     public TransactionResponse(
             String reference,

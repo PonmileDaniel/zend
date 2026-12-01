@@ -1,1 +1,27 @@
-docker-compose.yml
+
+note.md
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+target/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+
+# Local database / generated data
+data/
+
+/bin/

@@ -1,0 +1,13 @@
+zend.danielndukwe.com {
+    encode zstd gzip
+
+    root * /srv
+    try_files {path} /index.html
+    file_server
+}
+
+zend-api.danielndukwe.com {
+    encode zstd gzip
+
+    reverse_proxy server:8081
+}

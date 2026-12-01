@@ -1,0 +1,12 @@
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT}:${POSTGRES_CONTAINER_PORT}"
+
+  server:
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  caddy:
+    profiles:
+      - production

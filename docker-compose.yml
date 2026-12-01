@@ -2,12 +2,11 @@ services:
   postgres:
     image: postgres:12
     container_name: zend-postgres
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB_NAME}
       POSTGRES_USER: ${POSTGRES_DB_USERNAME}
       POSTGRES_PASSWORD: ${POSTGRES_DB_PASSWORD}
-    ports:
-      - "${POSTGRES_HOST_PORT}:${POSTGRES_CONTAINER_PORT}"
     volumes:
       - zend-postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -31,15 +30,38 @@ services:
       context: ./Server
       dockerfile: Dockerfile
     container_name: zend-backend
-    ports:
-      - "8081:8081"
+    expose:
+      - "8081"
     env_file:
       - .env
+    environment:
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SERVER_SERVLET_SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-true}
+      SERVER_SERVLET_SESSION_COOKIE_SAME_SITE: Lax
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
 
+  caddy:
+    build:
+      context: ./Client
+      dockerfile: Dockerfile
+    container_name: zend-gateway
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - server
+
 volumes:
   zend-postgres-data:
+  caddy_data:
+  caddy_config:
