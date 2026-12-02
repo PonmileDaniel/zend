@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import loffyImage from "../../assets/images/auth/loffy.jpeg";
+import secondImage from "../../assets/images/auth/second-image.jpeg";
+import thirdImage from "../../assets/images/auth/third-image.jpeg";
 
 const slides = [
   {
-    image: "/src/assets/images/auth/loffy.jpeg",
+    image: loffyImage,
     title: (
       <>
         Built for the way
@@ -14,7 +17,7 @@ const slides = [
       "Simple financial tools designed to give you more control, clarity, and confidence over your money.",
   },
   {
-    image: "/src/assets/images/auth/second-image.jpeg",
+    image: secondImage,
     title: (
       <>
         Your money.
@@ -26,7 +29,7 @@ const slides = [
       "A modern financial experience designed to give you clarity and confidence over your finances.",
   },
   {
-    image: "/src/assets/images/auth/third-image.jpeg",
+    image: thirdImage,
     title: (
       <>
         Simple tools.
