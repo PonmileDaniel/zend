@@ -191,7 +191,7 @@ export default function Otp() {
 
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#a3a3a3]">
             We've sent a 5-digit verification code to your Email Address. Enter
-            the code below to continue.
+            the code below to continue(Check Spam mail).
           </p>
         </div>
 
