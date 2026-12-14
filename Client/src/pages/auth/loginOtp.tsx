@@ -195,9 +195,9 @@ export default function LoginOtp() {
           </h1>
 
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#a3a3a3]">
-            We've sent a 5-digit verification code to{" "}
-            <span className="text-white">{maskedEmail}</span>
-            Enter the code below to continue.
+            We've sent a 5-digit verification code to{" "} 
+            <span className="text-white">{maskedEmail} </span>
+            Enter the code below to continue(Check Spam mail).
           </p>
         </div>
 
