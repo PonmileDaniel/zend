@@ -116,7 +116,7 @@ public class AuthService {
                 5,
                 TimeUnit.MINUTES);
 
-        emailService.sendOtp(request.getEmail(), otp);
+        emailService.sendRegOtp(request.getEmail(), otp);
 
         return new SignupResponse(
                 "User Registered Successfully",
@@ -165,7 +165,7 @@ public class AuthService {
                     TimeUnit.MINUTES);
 
             // Send otp
-            emailService.sendOtp(user.getEmail(), otp);
+            emailService.sendLoginOtp(user.getEmail(), otp);
             return new LoginResponse("Verification code sent to your registered email.", challengeId,
                     maskEmail(user.getEmail()));
         } catch (BadCredentialsException e) {
@@ -397,7 +397,7 @@ public class AuthService {
                 "1",
                 60,
                 TimeUnit.SECONDS);
-        emailService.sendOtp(email, otp);
+        emailService.sendRegOtp(email, otp);
     }
 
     public void resendLoginOtp(String challengeId) {
@@ -432,7 +432,7 @@ public class AuthService {
                 "1",
                 60,
                 TimeUnit.SECONDS);
-        emailService.sendOtp(email, otp);
+        emailService.sendLoginOtp(email, otp);
     }
 
     /**
