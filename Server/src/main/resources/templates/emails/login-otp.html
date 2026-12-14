@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEND Login Verification</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#090909;
+             font-family:Arial,Helvetica,sans-serif; color:#ffffff;">
+
+<table role="presentation" width="100%" cellspacing="0"
+       cellpadding="0" border="0" bgcolor="#090909">
+    <tr>
+        <td align="center" style="padding:40px 15px;">
+
+            <table role="presentation" width="100%" cellspacing="0"
+                   cellpadding="0" border="0"
+                   style="max-width:520px; background-color:#111111;
+                          border:1px solid #292929; border-radius:12px;">
+
+                <!-- BRAND -->
+                <tr>
+                    <td style="padding:32px 32px 24px;">
+                        <span style="font-size:28px; font-weight:800;
+                                     letter-spacing:-1px; color:#ffffff;">
+                            ZEND.
+                        </span>
+                        <div style="margin-top:8px; font-size:10px;
+                                    letter-spacing:2px; color:#888888;">
+                            THE FUTURE OF FINANCE
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- DIVIDER -->
+                <tr>
+                    <td style="padding:0 32px;">
+                        <div style="border-top:1px solid #292929;"></div>
+                    </td>
+                </tr>
+
+                <!-- MESSAGE -->
+                <tr>
+                    <td style="padding:32px 32px 16px;">
+                        <div style="font-size:11px; font-weight:bold;
+                                    letter-spacing:1.5px; color:#999999;">
+                            ACCOUNT SECURITY
+                        </div>
+
+                        <h1 style="margin:16px 0 12px; font-size:30px;
+                                   line-height:1.2; color:#ffffff;
+                                   font-weight:700;">
+                            Welcome back.
+                        </h1>
+
+                        <p style="margin:0; font-size:14px;
+                                  line-height:24px; color:#b3b3b3;">
+                            We received a request to access your ZEND account.
+                            Enter the verification code below to securely
+                            complete your login.
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- OTP -->
+                <tr>
+                    <td style="padding:16px 32px 24px;">
+                        <table role="presentation" width="100%"
+                               cellspacing="0" cellpadding="0" border="0"
+                               bgcolor="#1b1b1b"
+                               style="border:1px solid #333333;
+                                      border-radius:8px;">
+                            <tr>
+                                <td align="center" style="padding:26px 15px;">
+                                    <div style="font-size:10px;
+                                                letter-spacing:2px;
+                                                color:#999999;">
+                                        YOUR LOGIN CODE
+                                    </div>
+
+                                    <div th:text="${otp}"
+                                         style="margin:16px 0;
+                                                font-size:36px;
+                                                font-weight:700;
+                                                letter-spacing:8px;
+                                                color:#ffffff;">
+                                        00000
+                                    </div>
+
+                                    <div style="font-size:12px;
+                                                color:#999999;">
+                                        Expires in
+                                        <span th:text="${expiryMinutes}">5</span>
+                                        minutes
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- SECURITY NOTICE -->
+                <tr>
+                    <td style="padding:0 32px 32px;">
+                        <p style="margin:0; font-size:12px;
+                                  line-height:21px; color:#999999;">
+                            For your protection, never share this code
+                            with anyone. ZEND will never ask you to
+                            disclose your verification code.
+                        </p>
+
+                        <p style="margin:20px 0 0; font-size:12px;
+                                  line-height:21px; color:#999999;">
+                            If you didn't attempt to log in, you can
+                            safely ignore this email.
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- FOOTER -->
+                <tr>
+                    <td style="padding:22px 32px;
+                               border-top:1px solid #292929;">
+                        <div style="font-size:13px; font-weight:bold;
+                                    color:#ffffff;">
+                            ZEND.
+                        </div>
+
+                        <p style="margin:8px 0 0; font-size:11px;
+                                  line-height:18px; color:#777777;">
+                            Your money, moving forward.
+                        </p>
+
+                        <p style="margin:12px 0 0; font-size:10px;
+                                  color:#666666;">
+                            © 2026 ZEND. All rights reserved.
+                        </p>
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
