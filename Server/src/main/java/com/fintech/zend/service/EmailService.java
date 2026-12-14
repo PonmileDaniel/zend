@@ -1,29 +1,63 @@
 package com.fintech.zend.service;
 
-import org.springframework.mail.SimpleMailMessage;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
+
+import java.util.Objects;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+import org.thymeleaf.TemplateEngine;
+import org.thymeleaf.context.Context;
+
+import io.micrometer.common.lang.NonNull;
 
 @Service
 public class EmailService {
 
     private final JavaMailSender mailSender;
+    private final TemplateEngine templateEngine;
 
-    public EmailService(JavaMailSender mailSender) {
+    @Value("${zend.mail.from}")
+    private @NonNull String fromEmail;
+
+    public EmailService(JavaMailSender mailSender, TemplateEngine templateEngine) {
         this.mailSender = mailSender;
+        this.templateEngine = templateEngine;
     }
 
-    public void sendOtp(String email, String otp) {
-        SimpleMailMessage message = new SimpleMailMessage();
+    public void sendOtp(@NonNull String email, String otp) {
+        Context context = new Context();
+        context.setVariable("otp", otp);
+        context.setVariable("expiryMinutes", 5);
 
-        message.setTo(email);
-        message.setSubject("Your Zend verification Code");
-        message.setText(
-                "Your ZEND verification code is: " + otp
-                        + "\n\n"
-                        + "This code will expire in 5 minutes."
-                        + "\n\n"
-                        + "If you did not create a ZEND account, please ignore this email.");
-        mailSender.send(message);
+        String htmlContent = templateEngine.process(
+                "emails/login-otp", context);
+
+        String plainText = """
+                        Welcome back to ZEND.
+
+                        Your login verification code is: %s
+
+                        This code expires in 5 minutes.
+                        Never share this code with anyone.
+
+                        If you did not attempt to log in, please ignore this email.
+
+                """.formatted(otp);
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            helper.setFrom(Objects.requireNonNull(fromEmail));
+            helper.setTo(Objects.requireNonNull(email));
+            helper.setSubject("Your ZEND login verification code");
+            helper.setText(Objects.requireNonNull(plainText), Objects.requireNonNull(htmlContent));
+            mailSender.send(message);
+        } catch (MessagingException e) {
+            throw new IllegalStateException(
+                    "Unable to prepare ZEND login email", e);
+        }
     }
 }
