@@ -25,7 +25,7 @@ public class WelcomeCreditService {
                 this.accountRepository = accountRepository;
 
     }
-    @Scheduled(fixedDelay =  1000)
+    @Scheduled(fixedDelay = 30000)
     @Transactional
     public void processPendingWelcomeCredits() {
         List<WelcomeCredit> pendingCredits = welcomeCreditRepository.findByStatusAndScheduledAtLessThanEqual(WelcomeCreditStatus.PENDING, LocalDateTime.now());
