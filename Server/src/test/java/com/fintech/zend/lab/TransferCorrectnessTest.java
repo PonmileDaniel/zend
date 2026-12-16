@@ -30,7 +30,7 @@ import com.fintech.zend.repository.TransactionRepository;
 import com.fintech.zend.repository.UserRepository;
 import com.fintech.zend.security.SessionPrincipal;
 import com.fintech.zend.service.TransferService;
-
+import jakarta.persistence.EntityManager;
 /**
  * Phase 1 — financial correctness baseline.
  *
@@ -87,7 +87,7 @@ class TransferCorrectnessTest {
                 userRepository,
                 accountRepository,
                 passwordEncoder,
-                transactionRepository);
+                transactionRepository, entityManager.getEntityManager());
     }
 
     @AfterEach
