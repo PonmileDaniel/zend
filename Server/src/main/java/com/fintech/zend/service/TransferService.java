@@ -1,33 +1,35 @@
 package com.fintech.zend.service;
 
-import org.springframework.transaction.annotation.Transactional;
-
-import com.fintech.zend.dto.RecipientResponse;
-import com.fintech.zend.model.BankAccount;
-import com.fintech.zend.model.InsufficientFundsException;
-import com.fintech.zend.model.User;
-import com.fintech.zend.repository.BankAccountRepository;
-import com.fintech.zend.repository.UserRepository;
-import com.fintech.zend.security.SecurityUtils;
-import com.fintech.zend.security.SessionPrincipal;
-import com.fintech.zend.model.Transactions.Transaction;
-import com.fintech.zend.model.Transactions.TransactionDirection;
-import com.fintech.zend.model.Transactions.TransactionStatus;
-import com.fintech.zend.model.Transactions.TransactionType;
-import com.fintech.zend.repository.TransactionRepository;
-import com.fintech.zend.dto.RecentAccountResponse;
-
 import java.math.BigDecimal;
-import java.util.UUID;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.fintech.zend.dto.RecentAccountResponse;
+import com.fintech.zend.dto.RecipientResponse;
+import com.fintech.zend.model.BankAccount;
+import com.fintech.zend.model.InsufficientFundsException;
+import com.fintech.zend.model.Transactions.Transaction;
+import com.fintech.zend.model.Transactions.TransactionDirection;
+import com.fintech.zend.model.Transactions.TransactionStatus;
+import com.fintech.zend.model.Transactions.TransactionType;
+import com.fintech.zend.model.User;
+import com.fintech.zend.repository.BankAccountRepository;
+import com.fintech.zend.repository.TransactionRepository;
+import com.fintech.zend.repository.UserRepository;
+import com.fintech.zend.security.SecurityUtils;
+import com.fintech.zend.security.SessionPrincipal;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 
 @Service
 public class TransferService {
@@ -36,13 +38,15 @@ public class TransferService {
         private final BankAccountRepository accountRepository;
         private final PasswordEncoder passwordEncoder;
         private final TransactionRepository transactionRepository;
+        private final EntityManager entityManager;
 
         public TransferService(UserRepository userRepository, BankAccountRepository accountRepository,
-                        PasswordEncoder passwordEncoder, TransactionRepository transactionRepository) {
+                        PasswordEncoder passwordEncoder, TransactionRepository transactionRepository, EntityManager entityManager) {
                 this.userRepository = userRepository;
                 this.accountRepository = accountRepository;
                 this.passwordEncoder = passwordEncoder;
                 this.transactionRepository = transactionRepository;
+                this.entityManager = entityManager;
         }
 
         public RecipientResponse findRecipient(String accountNumber) {
@@ -102,14 +106,29 @@ public class TransferService {
                         throw new IllegalArgumentException("Invalid transaction PIN.");
                 }
 
-                BankAccount from = accountRepository.findByAccountNumber(fromNum)
-                                .orElseThrow(() -> new IllegalArgumentException("Sender not found"));
-                BankAccount to = accountRepository.findByAccountNumber(toNum)
-                                .orElseThrow(() -> new IllegalArgumentException("Receiver not found"));
-
                 if (fromNum.equals(toNum)) {
                         throw new IllegalArgumentException("Cannot transfer to the same account");
                 }
+
+                // Acquire locks in a consistent order to reduce deadlock
+                String firstAccountNumber = fromNum.compareTo(toNum) < 0 ? fromNum : toNum;
+                String secondAccountNumber = fromNum.compareTo(toNum) < 0 ? toNum : fromNum;
+
+                BankAccount firstAccount = accountRepository.findByAccountNumberForUpdate(firstAccountNumber)
+                                .orElseThrow(() -> new IllegalArgumentException("Account not found"));
+                BankAccount secondAccount = accountRepository.findByAccountNumberForUpdate(secondAccountNumber)
+                                .orElseThrow(() -> new IllegalArgumentException("Account not found"));
+                entityManager.refresh(firstAccount, LockModeType.PESSIMISTIC_WRITE);
+                entityManager.refresh(secondAccount, LockModeType.PESSIMISTIC_WRITE);
+
+                // Restore sender and receiver references
+                BankAccount from = fromNum.equals(firstAccountNumber)
+                                ? firstAccount
+                                : secondAccount;
+
+                BankAccount to = toNum.equals(firstAccountNumber)
+                                ? firstAccount
+                                : secondAccount;
 
                 String reference = generateTransactionReference();
                 try {
@@ -119,9 +138,6 @@ public class TransferService {
                 } catch (InsufficientFundsException e) {
                         throw new IllegalStateException(e.getMessage());
                 }
-
-                accountRepository.save(from);
-                accountRepository.save(to);
         }
 
         @Transactional(readOnly = true)
