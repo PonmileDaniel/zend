@@ -11,3 +11,13 @@ zend-api.danielndukwe.com {
 
     reverse_proxy server:8081
 }
+
+qhiz.danielndukwe.com {
+    encode zstd gzip
+    reverse_proxy qhiz-web:80
+}
+
+qhiz-api.danielndukwe.com {
+    encode zstd gzip
+    reverse_proxy qhiz-web:80
+}
