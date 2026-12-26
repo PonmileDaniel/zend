@@ -69,6 +69,7 @@ export default function TransferPage() {
     amount: "",
     description: "",
   });
+  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID());
 
   // =========================================
   // RECIPIENT LOOKUP
@@ -174,7 +175,7 @@ function handleRecentAccountSelect(selectedAccountNumber: string) {
         amount: Number(transferData.amount),
         description: transferData.description,
         pin,
-      });
+      }, idempotencyKey);
 
       // Backend accepted the transfer
       setTransferStatus("success");
@@ -183,6 +184,11 @@ function handleRecentAccountSelect(selectedAccountNumber: string) {
       setIsResultModalOpen(true);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Transfer failed";
+      if (message.toLowerCase().includes("invalid transaction pin")) {
+        setTransferError("That transaction PIN is incorrect. Check the 4 digits and try again.");
+        return;
+      }
+
       setTransferError(message)
       setTransferStatus("failed");
 
@@ -213,11 +219,12 @@ function handleRecentAccountSelect(selectedAccountNumber: string) {
         amount: "",
         description: "",
       });
+      setIdempotencyKey(crypto.randomUUID());
     }
   }
 
   return (
-    <main className="min-h-screen bg-[#131313] text-white">
+    <main className="min-h-screen bg-[repeating-linear-gradient(0deg,transparent_0px,transparent_119px,rgba(255,255,255,0.018)_120px),repeating-linear-gradient(90deg,transparent_0px,transparent_119px,rgba(53,207,138,0.022)_120px),linear-gradient(135deg,#171918_0%,#121313_55%,#181716_100%)] text-white">
       <div className="flex min-h-screen">
 
         {/* SIDEBAR */}
@@ -313,11 +320,15 @@ function handleRecentAccountSelect(selectedAccountNumber: string) {
 
       <TransferPinModal
         isOpen={isPinModalOpen}
-        onClose={() => setIsPinModalOpen(false)}
+        onClose={() => {
+          setIsPinModalOpen(false);
+          setTransferError("");
+        }}
         recipientName={transferData.recipientName}
         amount={transferData.amount}
         description={transferData.description}
         onConfirm={handlePinConfirm}
+        errorMessage={transferError}
       />
 
       {/* RESULT MODAL */}

@@ -14,6 +14,22 @@ import Transaction, {
 } from "../../components/dashboard/Transaction";
 import TransactionReceipt from "../../components/dashboard/TransactionReceipt";
 import SetTransactionPinNotice from "../../components/dashboard/SetTransactionPinNotice";
+
+const dashboardImages = [
+  {
+    src: "/images/dashboard/airport.jpeg",
+    alt: "A traveler waiting at an airport with a suitcase",
+  },
+  {
+    src: "/images/dashboard/music-hall.jpeg",
+    alt: "Two people listening beneath musical notes",
+  },
+  {
+    src: "/images/dashboard/record-store.jpeg",
+    alt: "A person browsing records in a music shop",
+  },
+];
+
 function formatNaira(amount: number): string {
   return `N${amount.toLocaleString("en-NG", {
     minimumFractionDigits: 2,
@@ -58,7 +74,7 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#131313] text-white">
+    <main className="min-h-screen bg-[repeating-linear-gradient(0deg,transparent_0px,transparent_119px,rgba(255,255,255,0.018)_120px),repeating-linear-gradient(90deg,transparent_0px,transparent_119px,rgba(53,207,138,0.022)_120px),linear-gradient(135deg,#171918_0%,#121313_55%,#181716_100%)] text-white">
       <div className="flex min-h-screen">
         {/* SIDEBAR */}
         <Sidebar
@@ -112,7 +128,7 @@ export default function Dashboard() {
                         <button
                           type="button"
                           onClick={() => navigate("/transfer")}
-                          className="cursor-pointer bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-[#d9d9d9]"
+                          className="cursor-pointer bg-[#35CF8A] px-5 py-3 text-sm font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9]"
                         >
                           Transfer
                         </button>
@@ -191,6 +207,32 @@ export default function Dashboard() {
                   <ThisMonth />
                 </aside>
               </div>
+
+              <section className="mt-8 grid overflow-hidden border border-[#303030] bg-[#1A181A] md:grid-cols-[minmax(0,1fr)_1fr]" aria-labelledby="dashboard-learning-title">
+                <div className="flex flex-col justify-center px-5 py-6 sm:px-7">
+                  <p className="flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#35CF8A]">
+                    <span className="size-1.5 rounded-full bg-[#35CF8A]" />
+                    Zend Laboratory · In progress
+                  </p>
+                  <h2 id="dashboard-learning-title" className="mt-3 max-w-md text-xl font-semibold leading-snug">
+                    Learning the systems behind the money.
+                  </h2>
+                  <p className="mt-2 max-w-lg text-sm leading-6 text-[#999]">
+                    Zend is a fintech application and a learning journey. As core workflows grow, so will experiments in financial correctness, performance, observability, and resilience.
+                  </p>
+                </div>
+                <div className="grid min-h-[150px] grid-cols-3 gap-px bg-[#303030] md:min-h-[185px]">
+                  {dashboardImages.map((image) => (
+                    <img
+                      key={image.src}
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                      className="size-full min-h-[150px] object-cover brightness-[0.82] saturate-[0.8] transition duration-500 hover:brightness-100 hover:saturate-100 md:min-h-[185px]"
+                    />
+                  ))}
+                </div>
+              </section>
             </div>
           </div>
         </div>

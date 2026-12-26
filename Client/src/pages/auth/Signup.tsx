@@ -125,7 +125,7 @@ export default function Signup() {
                 onChange={handleChange}
                 placeholder="John"
                 autoComplete="given-name"
-                className={`w-full border-0 border-b border-[#303030] bg-[#0a0a0a] px-0 py-2.5 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-white ${
+                className={`w-full border-0 border-b border-[#303030] bg-[#0a0a0a] px-0 py-2.5 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-[#35CF8A] ${
                   errors.firstName ? "border-red-500" : "border-[#303030]"
                 }`}
               />
@@ -149,7 +149,7 @@ export default function Signup() {
                 value={form.lastName}
                 onChange={handleChange}
                 placeholder="Doe"
-                className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-2.5 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-white ${
+                className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-2.5 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-[#35CF8A] ${
                   errors.lastName ? "border-red-500" : "border-[#303030]"
                 }`}
               />
@@ -175,7 +175,7 @@ export default function Signup() {
               onChange={handleChange}
               placeholder="+234 800 000 0000"
               autoComplete="tel"
-              className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-2.5 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-white ${
+              className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-2.5 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-[#35CF8A] ${
                 errors.phoneNumber ? "border-red-500" : "border-[#303030]"
               }`}
             />
@@ -197,7 +197,7 @@ export default function Signup() {
               onChange={handleChange}
               placeholder="you@example.com"
               autoComplete="email"
-              className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-2.5 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-white ${
+              className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-2.5 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-[#35CF8A] ${
                 errors.email ? "border-red-500" : "border-[#303030]"
               }`}
             />
@@ -222,7 +222,7 @@ export default function Signup() {
                 onChange={handleChange}
                 placeholder="Create a password"
                 autoComplete="new-password"
-                className="w-full border-0 bg-[#0a0a0a] px-0 py-2.5 pr-8 text-base text-white outline-none placeholder:text-[#555] focus:border-white"
+                className="w-full border-0 bg-[#0a0a0a] px-0 py-2.5 pr-8 text-base text-white outline-none placeholder:text-[#555] focus:border-[#35CF8A]"
               />
               <button
                 type="button"
@@ -246,7 +246,7 @@ export default function Signup() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 w-full bg-white py-3.5 text-base font-semibold text-black transition-colors hover:bg-[#d9d9d9]"
+            className="mt-2 w-full bg-[#35CF8A] py-3.5 text-base font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9]"
           >
             {isSubmitting ? "Creating account..." : "Create account"}
           </button>
@@ -259,7 +259,7 @@ export default function Signup() {
             <button
               type="button"
               onClick={() => navigate("/login")}
-              className="text-white transition-colors hover:underline"
+              className="text-[#35CF8A] transition-colors hover:underline"
             >
               Log in
             </button>

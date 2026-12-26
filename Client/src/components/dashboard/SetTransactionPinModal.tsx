@@ -120,7 +120,7 @@ export default function SetTransactionPinModal({
               value={pin}
               onChange={(event) => handlePinChange(event.target.value, setPin)}
               placeholder="••••"
-              className="w-full border border-[#404040] bg-[#0A0A0A] px-4 py-3 text-center text-xl tracking-[0.6em] text-white outline-none placeholder:text-[#555] focus:border-white"
+              className="w-full border border-[#404040] bg-[#0A0A0A] px-4 py-3 text-center text-xl tracking-[0.6em] text-white outline-none placeholder:text-[#555] focus:border-[#35CF8A]"
             />
           </div>
 
@@ -143,7 +143,7 @@ export default function SetTransactionPinModal({
                 handlePinChange(event.target.value, setConfirmPin)
               }
               placeholder="••••"
-              className="w-full border border-[#404040] bg-[#0A0A0A] px-4 py-3 text-center text-xl tracking-[0.6em] text-white outline-none placeholder:text-[#555] focus:border-white"
+              className="w-full border border-[#404040] bg-[#0A0A0A] px-4 py-3 text-center text-xl tracking-[0.6em] text-white outline-none placeholder:text-[#555] focus:border-[#35CF8A]"
             />
           </div>
 
@@ -169,7 +169,7 @@ export default function SetTransactionPinModal({
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting || success}
-              className="flex-1 bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-[#d9d9d9] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex-1 bg-[#35CF8A] px-5 py-3 text-sm font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSubmitting
                 ? "Setting PIN..."

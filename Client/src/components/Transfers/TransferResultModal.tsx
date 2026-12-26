@@ -127,7 +127,7 @@ export default function TransferResultModal({
           <button
             type="button"
             onClick={onClose}
-            className="mt-7 w-full bg-white py-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#d9d9d9]"
+            className="mt-7 w-full bg-[#35CF8A] py-3.5 text-sm font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9]"
           >
             {isSuccess ? "Done" : "Close"}
           </button>

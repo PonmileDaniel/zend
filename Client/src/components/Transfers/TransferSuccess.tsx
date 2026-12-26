@@ -62,7 +62,7 @@ export default function TransferSuccess({
         <button
           type="button"
           onClick={onDone}
-          className="flex w-full items-center justify-center gap-2 bg-white py-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#d9d9d9]"
+          className="flex w-full items-center justify-center gap-2 bg-[#35CF8A] py-3.5 text-sm font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9]"
         >
           Done
           <ArrowRight size={16} />

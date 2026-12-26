@@ -1,4 +1,4 @@
-package com.fintech.zend.dto;
+package com.fintech.zend.dto.transfer;
 
 import java.math.BigDecimal;
 

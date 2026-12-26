@@ -33,20 +33,41 @@ export async function getRecipient(
   return response.json();
 }
 
-export async function transferMoney(request: TransferRequest): Promise<string> {
+export async function transferMoney(
+  request: TransferRequest,
+  idempotencyKey: string,
+): Promise<string> {
   const response = await fetch(`${API_URL_TRANSFER}/transfer`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
     },
     credentials: "include",
     body: JSON.stringify(request),
   });
 
-  ///////////////////////////////////////Work on theis let it be a json
   const result = await response.text();
   if (!response.ok) {
-    throw new Error(result);
+    let message = "We couldn't complete the transfer. Please check the details and try again.";
+
+    try {
+      const body: unknown = JSON.parse(result);
+      if (
+        typeof body === "object" &&
+        body !== null &&
+        "message" in body &&
+        typeof body.message === "string"
+      ) {
+        message = body.message;
+      }
+    } catch {
+      if (result.trim()) {
+        message = result.trim();
+      }
+    }
+
+    throw new Error(message);
   }
   return result;
 }

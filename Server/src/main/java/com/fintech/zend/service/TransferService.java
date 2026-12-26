@@ -12,6 +12,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.fasterxml.jackson.core.JsonProcessingException;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import com.fintech.zend.dto.RecentAccountResponse;
 import com.fintech.zend.dto.RecipientResponse;
@@ -23,13 +26,24 @@ import com.fintech.zend.model.Transactions.TransactionStatus;
 import com.fintech.zend.model.Transactions.TransactionType;
 import com.fintech.zend.model.User;
 import com.fintech.zend.repository.BankAccountRepository;
+import com.fintech.zend.dto.transfer.TransferResponse;
+import com.fintech.zend.model.idempotency.IdempotencyKey;
+import com.fintech.zend.model.idempotency.IdempotencyStatus;
+import com.fintech.zend.repository.IdempotencyKeyRepository;
 import com.fintech.zend.repository.TransactionRepository;
 import com.fintech.zend.repository.UserRepository;
 import com.fintech.zend.security.SecurityUtils;
 import com.fintech.zend.security.SessionPrincipal;
+import com.fintech.zend.exception.IdempotencyConflictException;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
+// import java.util.Objects;
 
 @Service
 public class TransferService {
@@ -39,14 +53,20 @@ public class TransferService {
         private final PasswordEncoder passwordEncoder;
         private final TransactionRepository transactionRepository;
         private final EntityManager entityManager;
+        private final IdempotencyKeyRepository idempotencyKeyRepository;
+        private final ObjectMapper objectMapper;
 
         public TransferService(UserRepository userRepository, BankAccountRepository accountRepository,
-                        PasswordEncoder passwordEncoder, TransactionRepository transactionRepository, EntityManager entityManager) {
+                        PasswordEncoder passwordEncoder, TransactionRepository transactionRepository,
+                        EntityManager entityManager, IdempotencyKeyRepository idempotencyKeyRepository,
+                        ObjectMapper objectMapper) {
                 this.userRepository = userRepository;
                 this.accountRepository = accountRepository;
                 this.passwordEncoder = passwordEncoder;
                 this.transactionRepository = transactionRepository;
                 this.entityManager = entityManager;
+                this.idempotencyKeyRepository = idempotencyKeyRepository;
+                this.objectMapper = objectMapper;
         }
 
         public RecipientResponse findRecipient(String accountNumber) {
@@ -87,7 +107,12 @@ public class TransferService {
          *                                  sufficient funds to make the transfer.
          */
         @Transactional
-        public void transfer(String fromNum, String toNum, BigDecimal amount, String description, String rawPin) {
+        public TransferResponse transfer(String fromNum, String toNum, BigDecimal amount, String description,
+                        String rawPin,
+                        String idempotencyKey) {
+                if (idempotencyKey == null || idempotencyKey.isBlank() || idempotencyKey.length() > 255) {
+                        throw new IllegalArgumentException("A valid Idempotency key is required.");
+                }
                 SessionPrincipal user = SecurityUtils.getCurrentUser();
 
                 if (!user.getAccountNumber().equals(fromNum)) {
@@ -108,6 +133,30 @@ public class TransferService {
 
                 if (fromNum.equals(toNum)) {
                         throw new IllegalArgumentException("Cannot transfer to the same account");
+                }
+
+                // Generate request fingerprint
+                String requestHash = generateRequestHash(
+                                fromNum,
+                                toNum,
+                                amount,
+                                description);
+                Long userId = sender.getId();
+                // Automaticaly register the idempotency key.
+                int registered = idempotencyKeyRepository.registerKey(
+                                userId,
+                                idempotencyKey,
+                                requestHash);
+
+                // 8. If the key already exists, handle the duplicate.
+                if (registered == 0) {
+                        return handleDuplicateRequest(
+                                        userId,
+                                        idempotencyKey,
+                                        requestHash);
+                }
+                if (registered != 1) {
+                        throw new IllegalStateException("Unexpected idempotency registration result.");
                 }
 
                 // Acquire locks in a consistent order to reduce deadlock
@@ -138,6 +187,16 @@ public class TransferService {
                 } catch (InsufficientFundsException e) {
                         throw new IllegalStateException(e.getMessage());
                 }
+                TransferResponse response = new TransferResponse(
+                                "Transfer successful",
+                                reference,
+                                "SUCCESS");
+                String responseBody = serializeResponse(response);
+                int completed = idempotencyKeyRepository.completeKey(userId, idempotencyKey, responseBody, reference);
+                if (completed != 1) {
+                        throw new IllegalStateException("Failed to complete idempotency record.");
+                }
+                return response;
         }
 
         @Transactional(readOnly = true)
@@ -203,4 +262,84 @@ public class TransferService {
                 return "TXN-" + UUID.randomUUID().toString().replace("-", "").toUpperCase();
         }
 
+        private String generateRequestHash(String fromNum,
+                        String toNum,
+                        BigDecimal amount,
+                        String description) {
+                try {
+                        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+                        String normalizedAmount = amount == null ? null : amount.stripTrailingZeros().toPlainString();
+                        String canonicalRequest = encodeField(fromNum) + encodeField(toNum)
+                                        + encodeField(normalizedAmount) + encodeField(description);
+                        byte[] hash = digest.digest(canonicalRequest.getBytes(StandardCharsets.UTF_8));
+                        return HexFormat.of().formatHex(hash);
+
+                } catch (NoSuchAlgorithmException e) {
+                        throw new IllegalStateException(
+                                        "SHA-256 algorithm unavailable", e);
+
+                }
+
+        }
+
+        private String encodeField(String value) {
+                if (value == null) {
+                        return "-1:";
+                }
+                return value.length() + ":" + value;
+        }
+
+        private TransferResponse handleDuplicateRequest(
+                        Long userId,
+                        String idempotencyKey,
+                        String requestHash) {
+                // Retrieve the existing idempotency record.
+                IdempotencyKey existing = idempotencyKeyRepository
+                                .findByUserIdAndIdempotencyKey(userId, idempotencyKey)
+                                .orElseThrow(() -> new IllegalStateException(
+                                                "Idempotency record not found after duplicate registration"));
+
+                // Compare the incoming request with the original request.
+                if (!MessageDigest.isEqual(
+                                existing.getRequestHash().getBytes(StandardCharsets.UTF_8),
+                                requestHash.getBytes(StandardCharsets.UTF_8))) {
+                        throw new IdempotencyConflictException(
+                                        "This idempotency key was already used with a different request.");
+                }
+
+                // A completed request can safely be replayed.
+                if (existing.getStatus() == IdempotencyStatus.COMPLETED) {
+
+                        if (existing.getResponseBody() == null) {
+                                throw new IllegalStateException(
+                                                "Completed idempotency record has no response body");
+                        }
+
+                        return deserializeResponse(existing.getResponseBody());
+                }
+
+                // Never execute a transfer again for an existing PROCESSING key.
+                throw new IdempotencyConflictException(
+                                "This transfer request is already being processed.");
+        }
+
+        private String serializeResponse(TransferResponse response) {
+                try {
+                        return objectMapper.writeValueAsString(response);
+                } catch (JsonProcessingException e) {
+                        throw new IllegalStateException(
+                                        "Failed to serialize transfer response", e);
+
+                }
+        }
+
+        private TransferResponse deserializeResponse(String responseBody) {
+                try {
+                        return objectMapper.readValue(responseBody, TransferResponse.class);
+                } catch (JsonProcessingException e) {
+                        throw new IllegalStateException(
+                                        "Failed to deserialize stored transfer response", e);
+                }
+
+        }
 }

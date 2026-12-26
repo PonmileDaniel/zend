@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import Splash from "./pages/Splash";
+import Home from "./pages/Home";
 import Signup from "./pages/auth/Signup";
 import Login from "./pages/auth/Login";
 import Otp from "./pages/auth/Otp";
@@ -19,7 +20,7 @@ function HomeRedirect() {
   if (isLoading) {
     return <div>Checking your session...</div>;
   }
-  return <Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />;
+  return isAuthenticated ? <Navigate to="/dashboard" replace /> : <Home />;
 }
 function AppRoutes() {
   const [showSplash, setShowSplash] = useState(true);

@@ -233,7 +233,7 @@ export default function TransactionReceipt({
           <button
             type="button"
             onClick={onClose}
-            className="w-full cursor-pointer bg-white px-4 py-3 text-sm font-semibold text-black transition-colors hover:bg-[#ddd]"
+            className="w-full cursor-pointer bg-[#35CF8A] px-4 py-3 text-sm font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9]"
           >
             Done
           </button>

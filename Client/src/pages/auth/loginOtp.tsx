@@ -226,7 +226,7 @@ export default function LoginOtp() {
                 onKeyDown={(event) => handleKeyDown(index, event)}
                 onPaste={handlePaste}
                 aria-label={`OTP digit ${index + 1}`}
-                className="h-16 w-14 border border-[#303030] bg-[#0a0a0a] text-center text-2xl font-semibold text-white outline-none transition-colors focus:border-white sm:h-16 sm:w-16"
+                className="h-16 w-14 border border-[#303030] bg-[#0a0a0a] text-center text-2xl font-semibold text-white outline-none transition-colors focus:border-[#35CF8A] sm:h-16 sm:w-16"
               />
             ))}
           </div>
@@ -234,7 +234,7 @@ export default function LoginOtp() {
           {/* Verify */}
           <button
             type="submit"
-            className="mt-7 w-full bg-white py-3.5 text-base font-semibold text-black transition-colors hover:bg-[#d9d9d9] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-7 w-full bg-[#35CF8A] py-3.5 text-base font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSubmitting ? "Verifying..." : "Verify account"}
           </button>
@@ -251,7 +251,7 @@ export default function LoginOtp() {
               type="button"
               onClick={handleResendOtp}
               disabled={isResending || resendCooldown > 0}
-              className="text-white transition-colors hover:underline disabled:cursor-not-allowed disabled:text-[#555] disabled:no-underline"
+              className="text-[#35CF8A] transition-colors hover:underline disabled:cursor-not-allowed disabled:text-[#555] disabled:no-underline"
             >
               {isResending
                 ? "Sending..."

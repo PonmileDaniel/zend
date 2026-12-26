@@ -131,7 +131,7 @@ export default function Login() {
               onChange={handleChange}
               placeholder="Enter your email or account number"
               autoComplete="username"
-              className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-3 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-white ${
+              className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-3 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-[#35CF8A] ${
                 errors.emailorAccountNumber
                   ? "border-red-500"
                   : "border-[#303030]"
@@ -172,7 +172,7 @@ export default function Login() {
                 onChange={handleChange}
                 placeholder="Enter your password"
                 autoComplete="current-password"
-                className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-3 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-white ${
+                className={`w-full border-0 border-b bg-[#0a0a0a] px-0 py-3 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-[#35CF8A] ${
                   errors.password ? "border-red-500" : "border-[#303030]"
                 }`}
               />
@@ -199,7 +199,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-3 w-full bg-white py-3.5 text-base font-semibold text-black transition-colors hover:bg-[#d9d9d9] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-3 w-full bg-[#35CF8A] py-3.5 text-base font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSubmitting ? "Logging in..." : "Log in"}
           </button>
@@ -211,7 +211,7 @@ export default function Login() {
             Don't have an account?{" "}
             <button
               type="button"
-              className="text-white transition-colors hover:underline"
+              className="text-[#35CF8A] transition-colors hover:underline"
               onClick={() => navigate("/signup")}
             >
               Sign up

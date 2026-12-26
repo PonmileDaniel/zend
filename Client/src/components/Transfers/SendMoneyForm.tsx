@@ -119,7 +119,7 @@ export default function SendMoneyForm({
               Amount
             </label>
 
-            <div className="mt-3 flex items-center border-b border-[#404040] focus-within:border-white">
+            <div className="mt-3 flex items-center border-b border-[#404040] focus-within:border-[#35CF8A]">
 
               <span className="mr-3 text-lg text-[#777]">
                 N
@@ -168,7 +168,7 @@ export default function SendMoneyForm({
               value={description}
               onChange={handleDescriptionChange}
               placeholder="What is this transfer for?"
-              className="mt-3 w-full border-0 border-b border-[#303030] bg-transparent px-0 py-3 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-white"
+              className="mt-3 w-full border-0 border-b border-[#303030] bg-transparent px-0 py-3 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-[#35CF8A]"
             />
 
           </div>
@@ -181,7 +181,7 @@ export default function SendMoneyForm({
             <button
               type="submit"
               disabled={!amount}
-              className="flex w-full items-center justify-center gap-2 bg-white py-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#d9d9d9] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex w-full items-center justify-center gap-2 bg-[#35CF8A] py-3.5 text-sm font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9] disabled:cursor-not-allowed disabled:opacity-40"
             >
 
               <Send size={16} />

@@ -8,14 +8,14 @@ export default function AuthFooter() {
       <div className="flex gap-5">
         <button
           type="button"
-          className="text-[11px] uppercase tracking-[0.08em] text-[#666] transition-colors hover:text-white"
+          className="text-[11px] uppercase tracking-[0.08em] text-[#666] transition-colors hover:text-[#35CF8A]"
         >
           Privacy
         </button>
 
         <button
           type="button"
-          className="text-[11px] uppercase tracking-[0.08em] text-[#666] transition-colors hover:text-white"
+          className="text-[11px] uppercase tracking-[0.08em] text-[#666] transition-colors hover:text-[#35CF8A]"
         >
           Terms
         </button>

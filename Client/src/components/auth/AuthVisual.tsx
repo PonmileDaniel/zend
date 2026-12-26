@@ -8,37 +8,37 @@ const slides = [
     image: loffyImage,
     title: (
       <>
-        Built for the way
+        Built to explore
         <br />
-        you move money.
+        financial systems.
       </>
     ),
     description:
-      "Simple financial tools designed to give you more control, clarity, and confidence over your money.",
+      "Zend is a working fintech application and a hands-on journey into the engineering behind reliable financial services.",
   },
   {
     image: secondImage,
     title: (
       <>
-        Your money.
+        Real workflows.
         <br />
-        Your control.
+        Real engineering.
       </>
     ),
     description:
-      "A modern financial experience designed to give you clarity and confidence over your finances.",
+      "Build core banking experiences, then learn from the systems, trade-offs, and failure modes behind them.",
   },
   {
     image: thirdImage,
     title: (
       <>
-        Simple tools.
+        Learn by
         <br />
-        Smarter decisions.
+        experimenting.
       </>
     ),
     description:
-      "Everything you need to manage your money with simplicity and confidence.",
+      "Explore correctness, performance, observability, and resilience as Zend grows into a systems laboratory.",
   },
 ];
 
@@ -93,7 +93,7 @@ export default function AuthVisual() {
               aria-label={`Show slide ${index + 1}`}
               onClick={() => setCurrentSlide(index)}
               className={`h-2 transition-all duration-500 ${
-                currentSlide === index ? "w-8 bg-white" : "w-2 bg-[#444]"
+                currentSlide === index ? "w-8 bg-[#35CF8A]" : "w-2 bg-[#444]"
               }`}
             />
           ))}

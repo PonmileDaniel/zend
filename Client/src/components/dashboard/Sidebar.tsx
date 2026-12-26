@@ -103,7 +103,7 @@ export default function Sidebar({
                 isOpen ? "gap-3 px-4" : "justify-center px-0"
               } ${
                 isActive
-                  ? "bg-white text-black"
+                  ? "bg-[#35CF8A]/12 text-[#35CF8A]"
                   : "text-[#8f8f8f] hover:bg-[#1c1b1b] hover:text-white"
               }`}
             >

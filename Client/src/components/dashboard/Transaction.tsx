@@ -70,7 +70,7 @@ export default function Transaction({
       <div className="ml-4 shrink-0 text-right">
         <p
           className={`text-sm font-semibold ${
-            isCredit ? "text-[#35CF8A]" : "text-white"
+            isCredit ? "text-[#35CF8A]" : "text-[#f87171]"
           }`}
         >
           {isCredit ? "+" : "−"}{transaction.amount}

@@ -29,7 +29,7 @@ export default function SetTransactionPinNotice({
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="mt-5 cursor-pointer bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-[#d9d9d9]"
+            className="mt-5 cursor-pointer bg-[#35CF8A] px-5 py-3 text-sm font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9]"
           >
             Set PIN
           </button>

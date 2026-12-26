@@ -9,6 +9,7 @@ type TransferPinModalProps = {
   recipientName: string;
   amount: string;
   description: string;
+  errorMessage?: string;
 };
 
 export default function TransferPinModal({
@@ -19,6 +20,7 @@ export default function TransferPinModal({
   recipientName,
   amount,
   description,
+  errorMessage,
 }: TransferPinModalProps) {
   const [pin, setPin] = useState<string[]>([
     "",
@@ -321,11 +323,17 @@ export default function TransferPinModal({
                     aria-label={`PIN digit ${
                       index + 1
                     }`}
-                    className="h-12 w-12 border border-[#303030] bg-[#242224] text-center text-lg font-semibold text-white outline-none transition-colors focus:border-white"
+                    className="h-12 w-12 border border-[#303030] bg-[#242224] text-center text-lg font-semibold text-white outline-none transition-colors focus:border-[#35CF8A]"
                   />
                 ))}
 
               </div>
+
+              {errorMessage && (
+                <p className="mt-3 text-center text-sm text-[#f87171]" role="alert">
+                  {errorMessage}
+                </p>
+              )}
 
             </div>
 
@@ -337,7 +345,7 @@ export default function TransferPinModal({
               disabled={
                 pin.join("").length !== 4
               }
-              className="mt-7 w-full bg-white py-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#d9d9d9] disabled:cursor-not-allowed disabled:opacity-40"
+              className="mt-7 w-full bg-[#35CF8A] py-3.5 text-sm font-semibold text-[#07140d] transition-colors hover:bg-[#64e7a9] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Send money
             </button>

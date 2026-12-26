@@ -40,7 +40,7 @@ export default function DashboardHeader({ title, } : DashboardHeaderProps) {
           type="button"
           className="flex items-center gap-2 px-2 py-1.5 transition-colors hover:bg-[#1c1b1b]"
         >
-          <div className="flex h-8 w-8 items-center justify-center bg-white text-sm font-semibold text-black">
+          <div className="flex h-8 w-8 items-center justify-center bg-[#35CF8A] text-sm font-semibold text-[#07140d]">
             D
           </div>
 

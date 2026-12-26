@@ -119,13 +119,13 @@ export default function Transfer({
                 value={accountNumber}
                 onChange={onAccountNumberChange}
                 placeholder="Enter 10-digit account number"
-                className="w-full border-0 border-b border-[#303030] bg-[#0A0A0A] px-0 py-3 pr-10 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-white"
+                className="w-full border-0 border-b border-[#303030] bg-[#0A0A0A] px-0 py-3 pr-10 text-base text-white outline-none transition-colors placeholder:text-[#555] focus:border-[#35CF8A]"
               />
 
               {/* Spinner INSIDE input - right side */}
               {loading && (
                 <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#444] border-t-white" />
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#444] border-t-[#35CF8A]" />
                 </div>
               )}
             </div>
@@ -141,11 +141,11 @@ export default function Transfer({
           {recipient && !loading && (
             <div className="mt-3">
               <div className="flex items-center gap-2">
-                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#19351f]">
-                  <span className="text-[11px] text-[#4ade80]">✓</span>
+                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#35CF8A]/10">
+                  <span className="text-[11px] text-[#35CF8A]">✓</span>
                 </div>
 
-                <p className="text-sm font-medium text-[#4ade80]">
+                <p className="text-sm font-medium text-[#35CF8A]">
                   {recipient.firstName} {recipient.lastName}
                 </p>
               </div>
@@ -164,7 +164,7 @@ export default function Transfer({
             disabled={!isValidAccountNumber || !recipient || loading}
             className={`mt-7 flex w-full items-center justify-center gap-2 py-3.5 text-sm font-semibold transition-colors ${
               isValidAccountNumber && recipient && !loading
-                ? "bg-white text-black hover:bg-[#d9d9d9]"
+                ? "bg-[#35CF8A] text-[#07140d] hover:bg-[#64e7a9]"
                 : "cursor-not-allowed bg-[#292929] text-[#666]"
             }`}
           >
@@ -186,7 +186,7 @@ export default function Transfer({
         <div className="border border-[#262626] bg-[#1A181A]">
           {recentAccountsLoading ? (
             <div className="flex items-center gap-3 px-4 py-5 text-sm text-[#777]">
-              <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#444] border-t-white" />
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#444] border-t-[#35CF8A]" />
               Loading recent accounts...
             </div>
           ) : recentAccountsError ? (
