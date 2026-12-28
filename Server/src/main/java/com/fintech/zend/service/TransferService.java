@@ -107,7 +107,7 @@ public class TransferService {
          *                                  sufficient funds to make the transfer.
          */
         @Transactional
-        public TransferResponse transfer(String fromNum, String toNum, BigDecimal amount, String description,
+        public TransferResult transfer(String fromNum, String toNum, BigDecimal amount, String description,
                         String rawPin,
                         String idempotencyKey) {
                 if (idempotencyKey == null || idempotencyKey.isBlank() || idempotencyKey.length() > 255) {
@@ -196,7 +196,7 @@ public class TransferService {
                 if (completed != 1) {
                         throw new IllegalStateException("Failed to complete idempotency record.");
                 }
-                return response;
+                return new TransferResult(response, false);
         }
 
         @Transactional(readOnly = true)
@@ -289,7 +289,7 @@ public class TransferService {
                 return value.length() + ":" + value;
         }
 
-        private TransferResponse handleDuplicateRequest(
+        private TransferResult handleDuplicateRequest(
                         Long userId,
                         String idempotencyKey,
                         String requestHash) {
@@ -315,7 +315,9 @@ public class TransferService {
                                                 "Completed idempotency record has no response body");
                         }
 
-                        return deserializeResponse(existing.getResponseBody());
+                        return new TransferResult(
+                                        deserializeResponse(existing.getResponseBody()),
+                                        true);
                 }
 
                 // Never execute a transfer again for an existing PROCESSING key.

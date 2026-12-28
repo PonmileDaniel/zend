@@ -103,7 +103,7 @@ Potential capabilities include:
 
 The objective is to make systems engineering tangible. Developers should be able to change an implementation, run an experiment, observe what happens, and understand why.
 
-These Laboratory capabilities represent the planned direction of the project and should not be interpreted as features already implemented.
+An initial Lab experiment is available from the authenticated sidebar. Its idempotency experiment sends repeated requests to the transfer API using isolated, seeded Lab accounts. A successful transfer persists in the Lab database, and repeated requests expose the server's replay behavior; broader Laboratory capabilities remain planned.
 
 ## Current Features
 
@@ -117,6 +117,7 @@ The current application is being developed around the following capabilities:
 - **Recipient lookup:** Retrieve recipient details using an account number.
 - **Money transfers:** A developing transfer workflow with transaction PIN verification.
 - **Welcome demo funds:** Simulated funds for demonstrating account balances and transaction history.
+- **Lab idempotency experiment:** Send repeated transfer API requests against the isolated Lab database and observe whether the server replays the saved response.
 - **Frontend integration:** A React and TypeScript interface communicating with the Spring Boot backend.
 
 Features and implementation details may change as development progresses.
@@ -198,6 +199,7 @@ The roadmap is organized into stages so that the application can grow without in
 
 ### Phase 4: Zend Laboratory
 
+- [x] Add an initial idempotency experiment against the isolated Lab backend.
 - [ ] Define repeatable experiments and configurable scenarios.
 - [ ] Simulate traffic spikes and concurrent user activity.
 - [ ] Explore service timeouts, dependency failures, and recovery.

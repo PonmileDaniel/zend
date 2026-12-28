@@ -1,8 +1,5 @@
 package com.fintech.zend.service;
 
-import jakarta.mail.MessagingException;
-import jakarta.mail.internet.MimeMessage;
-
 import java.util.Objects;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -13,6 +10,8 @@ import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 
 import io.micrometer.common.lang.NonNull;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
 
 @Service
 public class EmailService {

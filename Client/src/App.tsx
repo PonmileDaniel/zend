@@ -8,6 +8,7 @@ import Login from "./pages/auth/Login";
 import Otp from "./pages/auth/Otp";
 import LoginOtp from "./pages/auth/loginOtp";
 import Dashboard from "./pages/dashboard/Dashboard";
+import LabPage from "./pages/lab/LabPage";
 import TransferPage from "./pages/Transfer/TransferPage";
 import { AuthProvider } from "./context/AuthProvider";
 import { useAuth } from "./context/useAuth";
@@ -50,6 +51,7 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/transfer" element={<TransferPage />} />
+        <Route path="/lab" element={<LabPage />} />
       </Route>
       <Route path="/" element={<HomeRedirect />} />
       <Route path="*" element={<HomeRedirect />} />

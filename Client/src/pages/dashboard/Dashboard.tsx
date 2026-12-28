@@ -39,6 +39,7 @@ function formatNaira(amount: number): string {
 
 export default function Dashboard() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [dashboard, setDashboard] = useState<DashboardResponse | null>(null);
   const [selectedTransaction, setSelectedTransaction] =
     useState<TransactionData | null>(null);
@@ -80,13 +81,19 @@ export default function Dashboard() {
         <Sidebar
           isOpen={isSidebarOpen}
           onToggle={() => setIsSidebarOpen((previous) => !previous)}
+          isMobileOpen={isMobileSidebarOpen}
+          onMobileClose={() => setIsMobileSidebarOpen(false)}
           activeItem="Home"
         />
 
         {/* MAIN */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* HEADER */}
-          <DashboardHeader title="Home" />
+          <DashboardHeader
+            title="Home"
+            onMenuClick={() => setIsMobileSidebarOpen(true)}
+            isMenuOpen={isMobileSidebarOpen}
+          />
 
           {/* CONTENT */}
           <div className="flex-1 overflow-y-auto">

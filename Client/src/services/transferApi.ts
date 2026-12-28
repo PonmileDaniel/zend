@@ -17,6 +17,22 @@ export interface RecentAccountResponse {
   accountNumber: string;
 }
 
+export interface TransferAttemptResponse {
+  body: string;
+  status: number;
+  replayed: boolean | null;
+}
+
+export class TransferApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "TransferApiError";
+    this.status = status;
+  }
+}
+
 export async function getRecipient(
   accountNumber: string,
 ): Promise<RecipientResponse> {
@@ -36,7 +52,7 @@ export async function getRecipient(
 export async function transferMoney(
   request: TransferRequest,
   idempotencyKey: string,
-): Promise<string> {
+): Promise<TransferAttemptResponse> {
   const response = await fetch(`${API_URL_TRANSFER}/transfer`, {
     method: "POST",
     headers: {
@@ -67,9 +83,20 @@ export async function transferMoney(
       }
     }
 
-    throw new Error(message);
+    throw new TransferApiError(message, response.status);
   }
-  return result;
+
+  const replayHeader = response.headers.get("Idempotency-Replayed");
+  return {
+    body: result,
+    status: response.status,
+    replayed:
+      replayHeader === "true"
+        ? true
+        : replayHeader === "false"
+          ? false
+          : null,
+  };
 }
 
 export async function getRecentAccounts(): Promise<RecentAccountResponse[]> {

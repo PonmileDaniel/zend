@@ -25,3 +25,10 @@ target/
 data/
 
 /bin/
+
+# Local Maven wrapper/build files
+Server/bin/
+
+# Local experimental transfer tests
+Server/src/test/java/com/fintech/zend/lab/TransferCorrectnessTest.java
+Server/src/test/java/com/fintech/zend/service/TransferConcurrencyIntegrationTest.java
