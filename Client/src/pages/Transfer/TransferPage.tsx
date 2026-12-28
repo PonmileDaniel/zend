@@ -20,6 +20,7 @@ type TransferStep = "recipient" | "amount";
 
 export default function TransferPage() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [transferError, setTransferError] = useState("");
 
   // -----------------------------
@@ -234,6 +235,8 @@ function handleRecentAccountSelect(selectedAccountNumber: string) {
           onToggle={() =>
             setIsSidebarOpen((previous) => !previous)
           }
+          isMobileOpen={isMobileSidebarOpen}
+          onMobileClose={() => setIsMobileSidebarOpen(false)}
           activeItem="Send"
         />
 
@@ -243,7 +246,11 @@ function handleRecentAccountSelect(selectedAccountNumber: string) {
 
           {/* HEADER */}
 
-          <DashboardHeader title="Send" />
+          <DashboardHeader
+            title="Send"
+            onMenuClick={() => setIsMobileSidebarOpen(true)}
+            isMenuOpen={isMobileSidebarOpen}
+          />
 
           {/* CONTENT */}
 

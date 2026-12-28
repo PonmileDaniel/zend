@@ -4,5 +4,5 @@ public record TransferResponse(
         String message,
         String transactionReference,
         String status
-) {
+) implements TransferApiResponse {
 }

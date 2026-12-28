@@ -1,13 +1,31 @@
-import { Bell, ChevronDown, Moon } from "lucide-react";
+import { Bell, ChevronDown, Menu, Moon } from "lucide-react";
 type DashboardHeaderProps = {
   title: string;
+  onMenuClick?: () => void;
+  isMenuOpen?: boolean;
 }
 
-export default function DashboardHeader({ title, } : DashboardHeaderProps) {
+export default function DashboardHeader({
+  title,
+  onMenuClick,
+  isMenuOpen = false,
+}: DashboardHeaderProps) {
   return (
     <header className="flex h-[72px] shrink-0 items-center justify-between border-b border-[#262626] bg-[#131313] px-5 lg:px-8">
       {/* Mobile Logo */}
-      <div className="lg:hidden">
+      <div className="flex items-center gap-3 lg:hidden">
+        {onMenuClick && (
+          <button
+            type="button"
+            onClick={onMenuClick}
+            className="flex h-10 w-10 items-center justify-center text-[#888] transition-colors hover:bg-[#1c1b1b] hover:text-white"
+            aria-label="Open navigation menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-sidebar"
+          >
+            <Menu size={20} />
+          </button>
+        )}
         <span className="text-2xl font-extrabold tracking-[-0.08em]">ZEND</span>
       </div>
 
